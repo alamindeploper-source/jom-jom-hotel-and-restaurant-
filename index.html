@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+        <style>
+        body {
+            background: linear-gradient(120deg, #f8fafc 0%, #e0e7ff 100%);
+            font-family: 'Poppins', 'Noto Serif', 'Merriweather', 'Noto Sans Bengali', sans-serif;
+            color: #2d2d2d;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        .header, .navbar, .nav-container {
+            background: linear-gradient(90deg, #d4af37 0%, #e0e7ff 100%);
+            box-shadow: 0 2px 12px rgba(212,175,55,0.10);
+        }
+        .nav-menu a, .admin-link {
+            color: #d4af37 !important;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 1px;
+            transition: color 0.2s;
+            font-size: 1.08rem;
+            padding: 0.7rem 0.8rem;
+            border-radius: 6px;
+        }
+        .nav-menu a:hover, .admin-link:hover {
+            color: #8B5A05 !important;
+            background: #f8fafc;
+        }
+        .brand-main {
+            font-family: 'Noto Serif Bengali', serif;
+            font-size: 1.5rem;
+            color: #d4af37;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 12px #d4af3722, 0 1px 0 #fff;
+        }
+        .brand-sub {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.05rem;
+            color: #8B5A05;
+            font-weight: 500;
+        }
+        .category-card {
+            background: rgba(255,255,255,0.96);
+            border-radius: 22px;
+            box-shadow: 0 8px 32px rgba(212,175,55,0.10);
+            border: 2px solid #d4af3722;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .category-card:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 12px 36px rgba(212,175,55,0.22);
+            border-color: #8B5A05;
+        }
+        .category-image {
+            background: linear-gradient(135deg,#fffbe6 0%,#f8fafc 100%);
+            border-radius: 18px;
+            box-shadow: 0 4px 16px #d4af3733;
+            border: 2px solid #d4af3733;
+        }
+        .category-content h3 {
+            font-family: 'Noto Serif Bengali', serif;
+            font-size: 1.35rem;
+            color: #d4af37;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+            text-shadow: 0 1px 8px #d4af3722;
+        }
+        .category-content p {
+            color: #8B5A05;
+            font-size: 1.08rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .category-content i {
+            color: #d4af37;
+            font-size: 1.3rem;
+            text-shadow: 0 2px 8px #d4af3722;
+        }
+        .footer {
+            background: linear-gradient(90deg, #d4af37 0%, #e0e7ff 100%);
+            color: #2d2d2d;
+            padding: 2rem 0 1rem 0;
+            border-top: 2px solid #d4af3722;
+        }
+        .footer-section h3, .footer-section h4 {
+            color: #d4af37;
+            font-family: 'Noto Serif Bengali', serif;
+            font-weight: 700;
+        }
+        .footer-bottom {
+            color: #8B5A05;
+            font-size: 1rem;
+            text-align: center;
+            margin-top: 1.2rem;
+        }
+        </style>
+        <style>
+        .menu-title{
+            --size: clamp(28px, 6vw, 56px);
+            font-family: 'Noto Serif', 'Merriweather', serif;
+            font-size: var(--size);
+            font-weight: 700;
+            color: #d4af37;
+            display: inline-block;
+            position: relative;
+            letter-spacing: 1px;
+            text-align: center;
+            margin: 18px 0;
+            -webkit-font-smoothing: antialiased;
+            background: linear-gradient(90deg, #FFD700 0%, #D4AF37 55%, #8B5A05 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 6px 20px rgba(139,90,5,0.16);
+            -webkit-text-stroke: 0.6px rgba(0,0,0,0.20);
+            animation: menu-fade 600ms cubic-bezier(.2,.9,.2,1) both;
+        }
+        .menu-title::after{
+            content: attr(data-text);
+            position: absolute;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.36) 0%, rgba(255,255,255,0.06) 18%, transparent 40%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+            opacity: 0.95;
+        }
+        @keyframes menu-fade { from { transform: translateY(6px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @media (prefers-reduced-motion: reduce){
+            .menu-title { animation: none; }
+            .menu-title::after { opacity: 1; }
+        }
+        </style>
+        <style>
+        .menu-shine{
+            --size: clamp(26px,5.5vw,50px);
+            font-family: 'Noto Serif', serif;
+            font-size: var(--size);
+            font-weight:700;
+            background: linear-gradient(90deg,#c9a23b,#ffd96b,#b78605);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            text-shadow: 0 5px 18px rgba(139,90,5,0.14);
+        }
+        .menu-shine::before{
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0) 100%);
+            transform: translateX(-150%);
+            mix-blend-mode: screen;
+            pointer-events: none;
+            animation: shine 2.5s infinite;
+        }
+        @keyframes shine { to { transform: translateX(150%); } }
+        @media (prefers-reduced-motion: reduce){ .menu-shine::before{ animation: none; } }
+        </style>
+        <style>
+        .menu-badge{
+            display:inline-block;
+            padding:12px 28px;
+            border-radius:36px;
+            background: linear-gradient(180deg,#0f0f0f,#1a1a1a);
+            border: 1px solid rgba(255,255,255,0.04);
+            box-shadow: 0 10px 30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,0.03);
+        }
+        .menu-badge span{
+            font-family: 'Merriweather', serif;
+            color: #f6e7a6;
+            font-weight:700;
+            font-size:18px;
+            letter-spacing:1px;
+            text-shadow: 0 2px 0 rgba(0,0,0,0.6);
+        }
+        </style>
+        <style>
+        /* Bengali metallic menu title */
+        .menu-title{
+            --size: clamp(28px, 6vw, 56px);
+            font-family: 'Noto Serif', 'Merriweather', serif;
+            font-size: var(--size);
+            font-weight: 700;
+            color: #d4af37;
+            display: inline-block;
+            position: relative;
+            letter-spacing: 1px;
+            text-align: center;
+            margin: 18px 0;
+            -webkit-font-smoothing: antialiased;
+            background: linear-gradient(90deg, #FFD700 0%, #D4AF37 55%, #8B5A05 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 6px 20px rgba(139,90,5,0.16);
+            -webkit-text-stroke: 0.6px rgba(0,0,0,0.20);
+            animation: menu-fade 600ms cubic-bezier(.2,.9,.2,1) both;
+        }
+        .menu-title::after{
+            content: attr(data-text);
+            position: absolute;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.36) 0%, rgba(255,255,255,0.06) 18%, transparent 40%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+            opacity: 0.95;
+        }
+        @keyframes menu-fade { from { transform: translateY(6px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @media (prefers-reduced-motion: reduce){
+            .menu-title { animation: none; }
+            .menu-title::after { opacity: 1; }
+        }
+        </style>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@700&display=swap" rel="stylesheet">
+    <style>
+    .menu-title {
+        font-family: 'Noto Serif Bengali', serif;
+        font-size: 48px;
+        font-weight: 700;
+        background: linear-gradient(90deg, #d4af37 0%, #a67c00 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow:
+            0 3px 15px rgba(212, 175, 55, 0.3),
+            0 1px 0 #fff,
+            0 2px 5px rgba(0, 0, 0, 0.25);
+        letter-spacing: 2px;
+        text-align: center;
+        margin: 20px 0;
+    }
+    </style>
+    <style>
+    .premium-heading-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 2.7rem;
+    }
+    .premium-heading-bg {
+    background: linear-gradient(120deg, #e0f7e9 0%, #f6f7f9 60%, #388e3c22 100%);
+    box-shadow: 0 8px 32px rgba(56,142,60,0.10), 0 2px 12px #388e3c22;
+        border-radius: 32px;
+        padding: 2.2rem 2.5rem 1.2rem 2.5rem;
+        display: inline-block;
+        position: relative;
+        min-width: 340px;
+        max-width: 90vw;
+    }
+    .premium-heading {
+        font-family: 'Playfair Display', serif;
+        font-size: 3.1rem;
+        font-weight: 900;
+        text-align: center;
+        letter-spacing: 3px;
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+    text-align: center;
+    color: #e53935;
+    background: none;
+    text-shadow: 0 4px 24px #e5393533, 0 1px 0 #fff;
+    position: relative;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.7rem;
+    display: inline-block;
+    }
+    .premium-heading::after {
+        content: '';
+        display: block;
+        width: 90px;
+        height: 5px;
+        margin: 0.7rem auto 0 auto;
+        background: linear-gradient(90deg, gold 0%, #bfa76a 100%);
+        border-radius: 3px;
+        box-shadow: 0 2px 12px #bfa76a55;
+    }
+        margin-bottom: 0.6rem;
+        padding-bottom: 0.2rem;
+        display: inline-block;
+        border-bottom: none;
+    }
+    .premium-heading::after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 4px;
+        margin: 0.5rem auto 0 auto;
+        background: linear-gradient(90deg, gold 0%, #b5966f 100%);
+        border-radius: 2px;
+        box-shadow: 0 2px 12px #b5966f55;
+        animation: underlineGlow 1.2s ease-in-out;
+    }
+    @keyframes underlineGlow {
+        0% { width: 0; opacity: 0; }
+        60% { width: 80px; opacity: 1; }
+        100% { width: 80px; opacity: 1; }
+    }
+    </style>
+    <style>
+    .premium-heading {
+        font-family: 'Playfair Display', serif;
+        font-size: 3rem;
+        font-weight: 900;
+        text-align: center;
+        letter-spacing: 3px;
+        background: linear-gradient(90deg, #FFD700 0%, #b5966f 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 4px 24px #b5966f55, 0 1px 0 #fff;
+        position: relative;
+        margin-bottom: 2.7rem;
+        padding-bottom: 0.6rem;
+        display: inline-block;
+        border-bottom: none;
+    }
+    .premium-heading::after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 4px;
+        margin: 0.5rem auto 0 auto;
+        background: linear-gradient(90deg, gold 0%, #b5966f 100%);
+        border-radius: 2px;
+        box-shadow: 0 2px 12px #b5966f55;
+        animation: underlineGlow 1.2s ease-in-out;
+    }
+    @keyframes underlineGlow {
+        0% { width: 0; opacity: 0; }
+        60% { width: 80px; opacity: 1; }
+        100% { width: 80px; opacity: 1; }
+    }
+    </style>
+    <style>
+    body {
+        background: linear-gradient(120deg, #f6f7f9 0%, #e0e7ff 100%);
+        font-family: 'Poppins', 'Playfair Display', 'Noto Sans Bengali', sans-serif;
+        color: #2d2d2d;
+    }
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+    .header, .navbar, .nav-container {
+        background: linear-gradient(90deg, #bfa76a 0%, #e0e7ff 100%);
+        box-shadow: 0 2px 12px rgba(191,167,106,0.10);
+    }
+    .nav-menu a, .admin-link {
+        color: #bfa76a !important;
+        font-weight: 600;
+        font-family: 'Poppins', sans-serif;
+        letter-spacing: 1px;
+        transition: color 0.2s;
+        font-size: 1.08rem;
+        padding: 0.7rem 0.8rem;
+        border-radius: 6px;
+    }
+    .nav-menu a:hover, .admin-link:hover {
+        color: #388e3c !important;
+        background: #f6f7f9;
+    }
+    .brand-main {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.35rem;
+        color: #bfa76a;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-shadow: 0 2px 12px #bfa76a22, 0 1px 0 #fff;
+    }
+    .brand-sub {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.05rem;
+        color: #388e3c;
+        font-weight: 500;
+    }
+    .category-card {
+        background: rgba(255,255,255,0.94);
+        border-radius: 22px;
+        box-shadow: 0 8px 32px rgba(191,167,106,0.10);
+        border: 2px solid #bfa76a22;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .category-card:hover {
+        transform: translateY(-6px) scale(1.03);
+        box-shadow: 0 12px 36px rgba(191,167,106,0.22);
+        border-color: #388e3c;
+    }
+    .category-image {
+        background: linear-gradient(135deg,#fffbe6 0%,#f6f7f9 100%);
+        border-radius: 18px;
+        box-shadow: 0 4px 16px #bfa76a33;
+        border: 2px solid #bfa76a33;
+    }
+    .category-content h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.35rem;
+        color: #bfa76a;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        letter-spacing: 1px;
+        text-shadow: 0 1px 8px #bfa76a22;
+    }
+    .category-content p {
+        color: #388e3c;
+        font-size: 1.08rem;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+    .category-content i {
+        color: #bfa76a;
+        font-size: 1.3rem;
+        text-shadow: 0 2px 8px #bfa76a22;
+    }
+    .footer {
+        background: linear-gradient(90deg, #bfa76a 0%, #e0e7ff 100%);
+        color: #2d2d2d;
+        padding: 2rem 0 1rem 0;
+        border-top: 2px solid #bfa76a22;
+    }
+    .footer-section h3, .footer-section h4 {
+        color: #bfa76a;
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+    }
+    .footer-bottom {
+        color: #388e3c;
+        font-size: 1rem;
+        text-align: center;
+        margin-top: 1.2rem;
+    }
+    </style>
+    <style>
+    @media (max-width: 600px) {
+        #menu {
+            scroll-margin-top: 70px;
+        }
+    }
+    @media (min-width: 601px) {
+        #menu {
+            scroll-margin-top: 80px;
+        }
+    }
+    </style>
+    <style>
+    @media (max-width: 600px) {
+        .header, .navbar, .nav-container {
+            padding: 0.7rem 1rem !important;
+            box-shadow: 0 2px 12px rgba(181,150,111,0.12);
+        }
+        .logo-corner span .brand-main {
+            font-size: 1.15rem !important;
+        }
+        .logo-corner span .brand-sub {
+            font-size: 0.92rem !important;
+        }
+        .nav-menu a, .admin-link {
+            font-size: 1.08rem !important;
+            padding: 0.7rem 0.8rem !important;
+            border-radius: 6px !important;
+        }
+    }
+    </style>
+    <style>
+    .header, .navbar, .nav-container {
+        position: sticky !important;
+        top: 0;
+        z-index: 100;
+        background: #b5966f !important;
+    }
+    .nav-menu a, .admin-link {
+        color: #fff !important;
+        font-weight: 500;
+        font-family: 'Poppins', sans-serif;
+        letter-spacing: 1px;
+        transition: color 0.2s;
+    }
+    .nav-menu a:hover, .admin-link:hover {
+        color: #374151 !important;
+    }
+    </style>
+    <style>
+    .header, .navbar, .nav-container {
+        position: sticky !important;
+        top: 0;
+        z-index: 100;
+        background: #fff !important;
+    }
+    @media (max-width: 600px) {
+        .header, .navbar, .nav-container {
+            position: sticky !important;
+            top: 0;
+            z-index: 100;
+            background: #fff;
+        }
+    }
+    </style>
+    <style>
+    @media (max-width: 600px) {
+        .header, .navbar, .nav-container {
+            position: relative !important;
+            z-index: 100;
+        }
+        .hero {
+            margin-top: 0 !important;
+        }
+    }
+    </style>
+    <!-- Bengali font for brand name -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@700&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+    .brand-main {
+        font-family: 'Noto Sans Bengali', sans-serif;
+        font-size: 1.7rem;
+        font-weight: 700;
+        background: linear-gradient(90deg, #388e3c 0%, #b5966f 100%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: 1.5px;
+        margin-bottom: -2px;
+        text-shadow: 0 2px 12px rgba(56,142,60,0.12);
+    }
+    .brand-sub {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.08rem;
+        font-weight: 500;
+        color: #374151;
+        letter-spacing: 0.5px;
+    }
+    </style>
+    <!-- Professional Brand Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+    .brand-main {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #b5966f;
+        letter-spacing: 1px;
+        margin-bottom: -2px;
+    }
+    .brand-sub {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.08rem;
+        font-weight: 500;
+        color: #374151;
+        letter-spacing: 0.5px;
+    }
+    </style>
+    <style>
+    .header, .navbar, .nav-container {
+        background: #b5966f !important;
+    }
+    .nav-menu a, .admin-link {
+        color: #fff !important;
+        font-weight: 500;
+        font-family: 'Poppins', sans-serif;
+        letter-spacing: 1px;
+        transition: color 0.2s;
+    }
+    .nav-menu a:hover, .admin-link:hover {
+        color: #374151 !important;
+    }
+    </style>
+    <style>
+    /* ...existing code... */
+    @media (max-width: 600px) {
+        .hero {
+            width: 100vw !important;
+            aspect-ratio: 16/7 !important;
+            min-width: 100vw !important;
+            box-shadow: 0 4px 24px rgba(60,72,88,0.12);
+            overflow: hidden !important;
+            position: relative !important;
+        }
+        .hero img {
+            width: 100vw !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            position: absolute !important;
+            left: 0; top: 0; z-index: 1;
+            filter: brightness(0.93);
+        }
+        .hero > div {
+            width: 100vw !important;
+            height: 100% !important;
+        }
+    }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jom Jom Hotel & Restaurant</title>
+    <link rel="icon" type="image/x-icon" href="assets/images/logo/favicon.ico">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+    /* Responsive Hero Banner Height */
+    @media (max-width: 600px) {
+        .hero {
+            height: 38vh !important;
+            min-height: 160px !important;
+        }
+        .logo-corner img {
+            width: 32px !important;
+            height: 32px !important;
+            margin-right: 8px !important;
+        }
+        .nav-menu {
+            font-size: 1rem !important;
+            display: none !important;
+        }
+        .hamburger {
+            display: flex !important;
+            flex-direction: column;
+            cursor: pointer;
+            margin-left: 12px;
+        }
+        .hamburger span {
+            height: 3px;
+            width: 28px;
+            background: #6366f1;
+            margin: 4px 0;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+        .nav-container {
+            flex-direction: row !important;
+            padding: 0 8px !important;
+        }
+    }
+    @media (max-width: 600px) {
+        .header, .navbar, .nav-container {
+            position: sticky !important;
+            top: 0;
+            z-index: 100;
+            background: #fff !important;
+        }
+        .hero {
+            margin-top: 32px !important;
+        }
+    }
+    #mobileMenu.active {
+        display: flex;
+    }
+    #mobileMenu a {
+        color: #fff;
+        font-size: 1.4rem;
+        margin: 18px 0;
+        text-decoration: none;
+        font-weight: 600;
+        letter-spacing: 1px;
+        transition: color 0.2s;
+    }
+    #mobileMenu a:hover {
+        color: #6366f1;
+    }
+    </style>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container" style="display:flex;align-items:center;justify-content:space-between;">
+                <div class="logo-corner" style="display:flex;align-items:center;">
+                    <img src="temp_images/Logo/logo.png" alt="Jom Jom Hotel Logo" style="width:44px;height:44px;border-radius:12px;box-shadow:0 2px 8px rgba(99,102,241,0.10);margin-right:12px;">
+                    <span style="display:flex;flex-direction:column;line-height:1.1;">
+                        <span class="brand-main">জম জম</span>
+                        <span class="brand-sub">Hotel &amp; Restaurant</span>
+                    </span>
+                </div>
+                <div class="nav-menu">
+                    <a href="#home" class="nav-link">হোম</a>
+                    <a href="#menu" class="nav-link">মেনু</a>
+                    <a href="#contact" class="nav-link">যোগাযোগ</a>
+                    <a href="admin/login.html" class="nav-link admin-link">অ্যাডমিন</a>
+                </div>
+                <div class="hamburger" onclick="toggleMobileMenu()" style="display:none;">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenu" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(181,150,111,0.98); z-index:9999; align-items:center; justify-content:center; animation:fadeInMenu 0.4s;">
+        <div style="background:#fff; border-radius:22px; box-shadow:0 8px 32px rgba(60,72,88,0.18); padding:2.2rem 1.2rem; min-width:80vw; max-width:400px; display:flex; flex-direction:column; align-items:center; position:relative;">
+            <span onclick="toggleMobileMenu()" style="position:absolute;top:18px;right:18px;font-size:2rem;color:#b5966f;cursor:pointer;">&times;</span>
+            <a href="#home" onclick="toggleMobileMenu()" style="color:#b5966f;font-size:1.3rem;margin:18px 0;text-decoration:none;font-weight:700;letter-spacing:1px;transition:color 0.2s;">হোম</a>
+            <a href="#menu" onclick="toggleMobileMenu()" style="color:#b5966f;font-size:1.3rem;margin:18px 0;text-decoration:none;font-weight:700;letter-spacing:1px;transition:color 0.2s;">মেনু</a>
+            <a href="#contact" onclick="toggleMobileMenu()" style="color:#b5966f;font-size:1.3rem;margin:18px 0;text-decoration:none;font-weight:700;letter-spacing:1px;transition:color 0.2s;">যোগাযোগ</a>
+            <a href="admin/login.html" onclick="toggleMobileMenu()" style="color:#b5966f;font-size:1.3rem;margin:18px 0;text-decoration:none;font-weight:700;letter-spacing:1px;transition:color 0.2s;">অ্যাডমিন</a>
+        </div>
+    </div>
+    <style>
+    @keyframes fadeInMenu {
+        from { opacity: 0; transform: scale(0.98); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    </style>
+    <script>
+    function toggleMobileMenu() {
+        var menu = document.getElementById('mobileMenu');
+        if(menu.style.display === 'flex') {
+            menu.style.display = 'none';
+        } else {
+            menu.style.display = 'flex';
+        }
+    }
+    // Show hamburger only on mobile
+    function handleHamburgerDisplay() {
+        var hamburger = document.querySelector('.hamburger');
+        if(window.innerWidth <= 600) {
+            hamburger.style.display = 'flex';
+        } else {
+            hamburger.style.display = 'none';
+        }
+    }
+    window.addEventListener('resize', handleHamburgerDisplay);
+    window.addEventListener('DOMContentLoaded', handleHamburgerDisplay);
+    </script>
+            </div>
+        </nav>
+    </header>
+    <!-- ...existing code... -->
+
+    <!-- Premium Fullscreen Banner Hero Section -->
+    <!-- Hero Banner Section -->
+    <section id="home" class="hero" style="width:100vw; aspect-ratio: 16/7; position:relative; overflow:hidden; padding:0; margin-top:0; margin-bottom:0; min-width:100vw;">
+        <img src="temp_images/Bannar/bannar.png.png" alt="Hotel Banner" style="width:100vw; height:100%; object-fit:cover; position:absolute; left:0; top:0; z-index:1; filter:brightness(0.93);">
+        <div style="position:absolute; left:0; top:0; width:100vw; height:100%; z-index:2; pointer-events:none;">
+            <div style="width:100vw; height:100%; background:linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(99,102,241,0.10) 40%, rgba(60,72,88,0.18) 100%); box-shadow:0 8px 32px rgba(60,72,88,0.18);"></div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+        <!-- Menu Categories -->
+        <section id="menu" class="menu-categories">
+            <div class="container" style="background:linear-gradient(120deg,#f8fafc 0%,#e0e7ff 100%);border-radius:32px;box-shadow:0 8px 32px rgba(181,150,111,0.10);padding:2.5rem 1.5rem;">
+                <div class="premium-heading-wrapper">
+                    <div class="premium-heading-bg">
+                        <h2 class="menu-title" data-text="আমাদের মেনু">আমাদের মেনু</h2>
+                    </div>
+                </div>
+                <div class="categories-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2.5rem;">
+                    <div class="category-card" onclick="openCategory('breakfast')" style="background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);border-radius:22px;box-shadow:0 8px 32px rgba(60,72,88,0.18);padding:1.2rem 1rem;transition:transform 0.2s,box-shadow 0.2s;cursor:pointer;display:flex;flex-direction:column;align-items:center;animation:fadeInCard 0.7s;">
+                        <div class="category-image" style="width:110px;height:110px;overflow:hidden;border-radius:18px;box-shadow:0 4px 16px #b5966f33,0 0px 0px #fff; margin-bottom:1.1rem; border:2px solid #b5966f33; background:linear-gradient(135deg,#fffbe6 0%,#f8fafc 100%);">
+                            <img src="assets/images/food/breakfast/category-breakfast.jpg" alt="সকালের নাস্তা" onerror="this.src='assets/images/placeholder.svg'" style="width:100%;height:100%;object-fit:cover;">
+                        </div>
+                        <div class="category-content" style="text-align:center;">
+                            <h3 style="font-family:'Playfair Display',serif;font-size:1.35rem;color:#b5966f;font-weight:700;margin-bottom:0.5rem;letter-spacing:1px;text-shadow:0 1px 8px #b5966f22;">সকালের নাস্তা</h3>
+                            <p style="color:#388e3c;font-size:1.08rem;margin-bottom:0.5rem;font-weight:500;">পরোটা, ভাজি, চা ও আরও অনেক কিছু</p>
+                            <i class="fas fa-arrow-right" style="color:gold;font-size:1.3rem;text-shadow:0 2px 8px #b5966f22;"></i>
+                        </div>
+                    </div>
+                    <div class="category-card" onclick="openCategory('snacks')" style="background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);border-radius:22px;box-shadow:0 8px 32px rgba(60,72,88,0.18);padding:1.2rem 1rem;transition:transform 0.2s,box-shadow 0.2s;cursor:pointer;display:flex;flex-direction:column;align-items:center;animation:fadeInCard 0.8s;">
+                        <div class="category-image" style="width:110px;height:110px;overflow:hidden;border-radius:18px;box-shadow:0 4px 16px #b5966f33,0 0px 0px #fff; margin-bottom:1.1rem; border:2px solid #b5966f33; background:linear-gradient(135deg,#fffbe6 0%,#f8fafc 100%);">
+                            <img src="assets/images/food/snacks/category-snacks.jpg" alt="বিকেলের নাস্তা" onerror="this.src='assets/images/placeholder.svg'" style="width:100%;height:100%;object-fit:cover;">
+                        </div>
+                        <div class="category-content" style="text-align:center;">
+                            <h3 style="font-family:'Playfair Display',serif;font-size:1.35rem;color:#b5966f;font-weight:700;margin-bottom:0.5rem;letter-spacing:1px;text-shadow:0 1px 8px #b5966f22;">বিকেলের নাস্তা</h3>
+                            <p style="color:#388e3c;font-size:1.08rem;margin-bottom:0.5rem;font-weight:500;">সিঙ্গারা, সমুচা, রোল ও আরও</p>
+                            <i class="fas fa-arrow-right" style="color:gold;font-size:1.3rem;text-shadow:0 2px 8px #b5966f22;"></i>
+                        </div>
+                    </div>
+                    <div class="category-card" onclick="openCategory('main-course')" style="background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);border-radius:22px;box-shadow:0 8px 32px rgba(60,72,88,0.18);padding:1.2rem 1rem;transition:transform 0.2s,box-shadow 0.2s;cursor:pointer;display:flex;flex-direction:column;align-items:center;animation:fadeInCard 0.9s;">
+                        <div class="category-image" style="width:110px;height:110px;overflow:hidden;border-radius:18px;box-shadow:0 4px 16px #b5966f33,0 0px 0px #fff; margin-bottom:1.1rem; border:2px solid #b5966f33; background:linear-gradient(135deg,#fffbe6 0%,#f8fafc 100%);">
+                            <img src="assets/images/food/main-course/category-main-course.jpg" alt="দুপুর/রাতের খাবার" onerror="this.src='assets/images/placeholder.svg'" style="width:100%;height:100%;object-fit:cover;">
+                        </div>
+                        <div class="category-content" style="text-align:center;">
+                            <h3 style="font-family:'Playfair Display',serif;font-size:1.35rem;color:#b5966f;font-weight:700;margin-bottom:0.5rem;letter-spacing:1px;text-shadow:0 1px 8px #b5966f22;">দুপুর/রাতের খাবার</h3>
+                            <p style="color:#388e3c;font-size:1.08rem;margin-bottom:0.5rem;font-weight:500;">বিরিয়ানি, ভাত, মাছ, মাংস ও আরও</p>
+                            <i class="fas fa-arrow-right" style="color:gold;font-size:1.3rem;text-shadow:0 2px 8px #b5966f22;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+                </div>
+
+                <div class="category-card" onclick="openCategory('beverages')" style="background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);border-radius:22px;box-shadow:0 8px 32px rgba(60,72,88,0.18);padding:1.2rem 1rem;transition:transform 0.2s,box-shadow 0.2s;cursor:pointer;display:flex;flex-direction:column;align-items:center;animation:fadeInCard 1.0s;">
+                    <div class="category-image" style="width:110px;height:110px;overflow:hidden;border-radius:18px;box-shadow:0 4px 16px #388e3c; margin-bottom:1.1rem; border:2px solid #388e3c; background:linear-gradient(135deg,#fffbe6 0%,#f8fafc 100%);">
+                        <img src="assets/images/food/beverages/category-beverages.jpg" alt="চা / কফি" onerror="this.src='assets/images/placeholder.svg'" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div class="category-content" style="text-align:center;">
+                        <h3 style="font-family:'Playfair Display',serif;font-size:1.35rem;color:#388e3c;font-weight:700;margin-bottom:0.5rem;letter-spacing:1px;text-shadow:0 1px 8px #388e3c22;">চা / কফি</h3>
+                        <p style="color:#b5966f;font-size:1.08rem;margin-bottom:0.5rem;font-weight:500;">গরম চা, কফি, শরবত ও জুস</p>
+                        <i class="fas fa-arrow-right" style="color:#388e3c;font-size:1.3rem;text-shadow:0 2px 8px #388e3c22;"></i>
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="openCategory('sweets')" style="background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);border-radius:22px;box-shadow:0 8px 32px rgba(60,72,88,0.18);padding:1.2rem 1rem;transition:transform 0.2s,box-shadow 0.2s;cursor:pointer;display:flex;flex-direction:column;align-items:center;animation:fadeInCard 1.1s;">
+                    <div class="category-image" style="width:110px;height:110px;overflow:hidden;border-radius:18px;box-shadow:0 4px 16px #388e3c; margin-bottom:1.1rem; border:2px solid #388e3c; background:linear-gradient(135deg,#fffbe6 0%,#f8fafc 100%);">
+                        <img src="assets/images/food/sweets/category-sweets.jpg" alt="বিভিন্ন ধরনের মিষ্টি" onerror="this.src='assets/images/placeholder.svg'" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div class="category-content" style="text-align:center;">
+                        <h3 style="font-family:'Playfair Display',serif;font-size:1.35rem;color:#388e3c;font-weight:700;margin-bottom:0.5rem;letter-spacing:1px;text-shadow:0 1px 8px #388e3c22;">বিভিন্ন ধরনের মিষ্টি</h3>
+                        <p style="color:#b5966f;font-size:1.08rem;margin-bottom:0.5rem;font-weight:500;">রসগোল্লা, সন্দেশ, মিষ্টি দই ও আরও</p>
+                        <i class="fas fa-arrow-right" style="color:#388e3c;font-size:1.3rem;text-shadow:0 2px 8px #388e3c22;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <style>
+    @keyframes fadeInCard {
+        from { opacity: 0; transform: scale(0.98) translateY(30px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .category-card:hover {
+        transform: translateY(-6px) scale(1.03);
+        box-shadow:0 12px 36px rgba(60,72,88,0.22);
+    }
+    </style>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container" style="max-width:520px;margin:auto;position:relative;">
+            <div style="position:absolute;inset:0;z-index:0;border-radius:32px;overflow:hidden;pointer-events:none;">
+                <div style="width:100%;height:100%;background:linear-gradient(120deg,#e0f7e9 0%,#f8fafc 100%);opacity:0.95;"></div>
+                <div style="width:100%;height:100%;background:radial-gradient(circle at 80% 20%,#FFD70022 0%,#fffbe6 60%,transparent 100%);"></div>
+            </div>
+            <h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;color:#388e3c;font-weight:800;margin-bottom:1.5rem;letter-spacing:1.2px;text-shadow:0 2px 12px #d4af37,0 1px 8px #fffbe6;position:relative;z-index:1;">যোগাযোগ</h2>
+            <div class="contact-details" style="background:rgba(255,255,255,0.98);border-radius:22px;box-shadow:0 8px 32px #d4af3722;padding:2.5rem 2rem;display:flex;flex-direction:column;gap:1.5rem;position:relative;z-index:1;">
+                <div style="display:flex;align-items:flex-start;gap:1rem;">
+                    <span style="background:linear-gradient(90deg,#388e3c,#FFD700,#d4af37);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:#388e3c;font-size:1.7rem;border-radius:50%;padding:0.4em;display:inline-flex;align-items:center;justify-content:center;"><i class="fas fa-map-marker-alt"></i></span>
+                    <div>
+                        <div style="font-family:'Merriweather',serif;font-size:1.15rem;color:#8B5A05;font-weight:700;">ঠিকানা</div>
+                        <div style="font-family:'Poppins',sans-serif;font-size:1.08rem;color:#444;">বিজয় চত্ত্বরের পূর্বদিকে রংপুর রোড,ডিমলা, নিলফামারি</div>
+                    </div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:1rem;">
+                    <span style="background:linear-gradient(90deg,#388e3c,#FFD700,#d4af37);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:#388e3c;font-size:1.7rem;border-radius:50%;padding:0.4em;display:inline-flex;align-items:center;justify-content:center;"><i class="fas fa-phone-alt"></i></span>
+                    <div>
+                        <div style="font-family:'Merriweather',serif;font-size:1.15rem;color:#8B5A05;font-weight:700;">ফোন</div>
+                        <div style="font-family:'Poppins',sans-serif;font-size:1.08rem;color:#444;">+880 1725322834</div>
+                    </div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:1rem;">
+                    <span style="background:linear-gradient(90deg,#388e3c,#FFD700,#d4af37);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:#388e3c;font-size:1.7rem;border-radius:50%;padding:0.4em;display:inline-flex;align-items:center;justify-content:center;"><i class="fas fa-envelope"></i></span>
+                    <div>
+                        <div style="font-family:'Merriweather',serif;font-size:1.15rem;color:#8B5A05;font-weight:700;">ইমেইল</div>
+                        <div style="font-family:'Poppins',sans-serif;font-size:1.08rem;color:#444;">alamindeveloper@gmail.com</div>
+                    </div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:1rem;">
+                    <span style="background:linear-gradient(90deg,#388e3c,#FFD700,#d4af37);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:#388e3c;font-size:1.7rem;border-radius:50%;padding:0.4em;display:inline-flex;align-items:center;justify-content:center;"><i class="fas fa-clock"></i></span>
+                    <div>
+                        <div style="font-family:'Merriweather',serif;font-size:1.15rem;color:#8B5A05;font-weight:700;">সময়</div>
+                        <div style="font-family:'Poppins',sans-serif;font-size:1.08rem;color:#444;">সকাল ৮টা - রাত ১১টা</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                    <div class="footer-section">
+                        <h3>Jom Jom Hotel & Restaurant</h3>
+                        <p>স্বাদের নিশ্চয়তা, গুণের প্রতিশ্রুতি</p>
+                    </div>
+                    <div class="footer-section" style="width:100%;display:flex;justify-content:center;">
+                        <div style="background:linear-gradient(120deg,#fffbe6 0%,#f8fafc 100%);border-radius:18px;border:2.5px solid #FFD700;box-shadow:0 8px 32px #d4af3722;padding:1.7rem 1.2rem;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:0.7rem;position:relative;">
+                            <div style="position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:54px;height:54px;background:radial-gradient(circle,#FFD700 60%,#fffbe6 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px #d4af37;">
+                                <i class="fas fa-user-tie" style="color:#8B5A05;font-size:2rem;"></i>
+                            </div>
+                            <div style="font-family:'Playfair Display',serif;font-size:1.25rem;color:#388e3c;font-weight:800;letter-spacing:1.2px;text-shadow:0 2px 12px #d4af37,0 1px 8px #fffbe6;margin-top:2.2rem;">Developer</div>
+                            <div style="font-family:'Merriweather',serif;font-size:1.12rem;color:#8B5A05;font-weight:700;">Md. Al-amin Islam</div>
+                            <div style="font-family:'Poppins',sans-serif;font-size:1.05rem;color:#388e3c;font-weight:600;">Contact: <a href="tel:01725322834" style="color:#388e3c;text-decoration:none;font-weight:600;">01725322834</a></div>
+                            <div style="font-family:'Poppins',sans-serif;font-size:1.05rem;color:#388e3c;font-weight:600;background:linear-gradient(120deg,#f8fafc 0%,#e0f7e9 100%);border:1.5px solid #FFD700;padding:0.22em 0.7em;border-radius:9px;display:flex;justify-content:center;align-items:center;margin-top:0.5rem;box-shadow:0 2px 8px #d4af3722;">Email: <a href="mailto:alamindeveloper@gmail.com" style="color:#388e3c;text-decoration:none;font-weight:600;">alamindeveloper@gmail.com</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Jom Jom Hotel & Restaurant.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>অর্ডার করুন</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="orderForm" class="order-form">
+                <div class="form-group">
+                    <label for="itemName">খাবারের নাম:</label>
+                    <input type="text" id="itemName" name="itemName" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="quantity">পরিমাণ:</label>
+                    <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerName">আপনার নাম:</label>
+                    <input type="text" id="customerName" name="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="location">ঠিকানা:</label>
+                    <textarea id="location" name="location" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="email">ইমেইল:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">ফোন নাম্বার:</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="totalPrice">মোট দাম:</label>
+                    <input type="text" id="totalPrice" name="totalPrice" readonly>
+                </div>
+                <button type="submit" class="submit-btn">অর্ডার নিশ্চিত করুন</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

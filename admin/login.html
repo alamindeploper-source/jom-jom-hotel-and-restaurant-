@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অ্যাডমিন লগইন - Jom Jom Hotel</title>
+    <!-- <link rel="stylesheet" href="../css/admin.css"> -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="login-page" style="background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%); min-height:100vh; font-family: 'Poppins', sans-serif;">
+    <div class="login-container" style="display:flex;justify-content:center;align-items:center;min-height:100vh;background:linear-gradient(120deg,#b5966f 0%,#e0e7ff 100%);">
+        <div class="login-card" style="background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);border-radius:22px;box-shadow:0 8px 32px rgba(60,72,88,0.18);padding:2.7rem 2.2rem;max-width:390px;width:100%;animation:fadeInCard 0.7s;">
+            <div class="login-header" style="text-align:center;margin-bottom:1.5rem;">
+                <img src="../assets/images/logo/logo.png" alt="Logo" style="width:64px;margin-bottom:10px;filter:drop-shadow(0 2px 8px #b5966f55);">
+                <h1 style="font-family:'Playfair Display',serif;font-weight:700;font-size:2rem;color:#b5966f;letter-spacing:1px;">অ্যাডমিন লগইন</h1>
+                <p style="color:#388e3c;font-size:1.08rem;font-weight:500;">Jom Jom Hotel & Restaurant</p>
+            </div>
+            <form id="loginForm" class="login-form" autocomplete="off">
+                <div class="form-group" style="margin-bottom:1.2rem;">
+                    <label for="username" style="font-weight:500;color:#374151;">ব্যবহারকারীর নাম</label>
+                    <div class="input-wrapper" style="display:flex;align-items:center;border:1px solid #e5e7eb;border-radius:8px;padding:0.5rem 0.8rem;background:#f3f4f6;">
+                        <i class="fas fa-user" style="color:#6366f1;margin-right:8px;"></i>
+                        <input type="text" id="username" name="username" required placeholder="ব্যবহারকারীর নাম লিখুন" style="border:none;background:transparent;outline:none;width:100%;font-size:1rem;">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom:1.2rem;">
+                    <label for="password" style="font-weight:500;color:#374151;">পাসওয়ার্ড</label>
+                    <div class="input-wrapper" style="display:flex;align-items:center;border:1px solid #e5e7eb;border-radius:8px;padding:0.5rem 0.8rem;background:#f3f4f6;">
+                        <i class="fas fa-lock" style="color:#6366f1;margin-right:8px;"></i>
+                        <input type="password" id="password" name="password" required placeholder="পাসওয়ার্ড লিখুন" style="border:none;background:transparent;outline:none;width:100%;font-size:1rem;">
+                        <i class="fas fa-eye toggle-password" onclick="togglePassword()" style="color:#b5966f;cursor:pointer;margin-left:8px;"></i>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn" style="width:100%;background:#6366f1;color:#fff;font-weight:600;padding:0.7rem 0;border:none;border-radius:8px;font-size:1.1rem;cursor:pointer;transition:background 0.2s;">
+                    <i class="fas fa-sign-in-alt"></i> লগইন করুন
+                </button>
+            </form>
+            <div class="login-info" style="margin-top:1.5rem;text-align:center;font-size:0.95rem;color:#6b7280;background:#f3f4f6;padding:0.7rem;border-radius:8px;">
+                <p><strong>ডেমো ইউজারনেম:</strong> <span style="color:#388e3c">admin</span></p>
+                <p><strong>ডেমো পাসওয়ার্ড:</strong> <span style="color:#388e3c">admin123</span></p>
+            </div>
+            <div class="back-to-site" style="margin-top:1.2rem;text-align:center;">
+                <a href="../index.html" style="color:#b5966f;text-decoration:none;font-weight:600;font-size:1.05rem;transition:color 0.2s;">
+                    <i class="fas fa-arrow-left"></i> ওয়েবসাইটে ফিরে যান
+                </a>
+            </div>
+        </div>
+    </div>
+    <script>
+    function togglePassword() {
+        var pwd = document.getElementById('password');
+        var eye = document.querySelector('.toggle-password');
+        if (pwd.type === 'password') {
+            pwd.type = 'text';
+            eye.classList.add('fa-eye-slash');
+            eye.classList.remove('fa-eye');
+        } else {
+            pwd.type = 'password';
+            eye.classList.add('fa-eye');
+            eye.classList.remove('fa-eye-slash');
+        }
+    }
+    </script>
+    <script src="../js/admin-login.js"></script>
+    <style>
+    @keyframes fadeInCard {
+        from { opacity: 0; transform: scale(0.98) translateY(30px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    </style>
+</body>
+</html>
